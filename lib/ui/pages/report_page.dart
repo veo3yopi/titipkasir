@@ -637,13 +637,9 @@ Future<void> _openFolderWithFeedback(
 
 Future<void> _openFolderForPath(String path) async {
   if (Platform.isAndroid) {
-    // Try to open Downloads via DocumentsUI when file is saved there.
     if (path.contains('/Download/')) {
-      const uri =
-          'content://com.android.externalstorage.documents/document/primary:Download';
       final intent = AndroidIntent(
-        action: 'android.intent.action.VIEW',
-        data: uri,
+        action: 'android.intent.action.VIEW_DOWNLOADS',
         flags: <int>[0x10000000], // FLAG_ACTIVITY_NEW_TASK
       );
       await intent.launch();
